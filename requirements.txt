@@ -1,0 +1,10 @@
+streamlit
+moviepy
+torch
+transformers
+torchaudio
+spacy
+ffmpeg-python
+sentencepiece
+scikit-learn
+
