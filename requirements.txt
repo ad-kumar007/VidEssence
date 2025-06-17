@@ -1,10 +1,8 @@
 streamlit
 moviepy
-torch
-transformers
-torchaudio
-spacy
-ffmpeg-python
-sentencepiece
-scikit-learn
-
+gtts
+whisper
+python-dotenv
+langchain
+langchain-community
+openai

@@ -1,8 +1,13 @@
-from transformers import pipeline
+# modules/transcriber.py
 
-# Load ASR model (whisper-small)
-asr = pipeline("automatic-speech-recognition", model="openai/whisper-small")
+from faster_whisper import WhisperModel
 
-def transcribe(audio_path):
-    result = asr(audio_path, return_timestamps=True, language="en")
-    return result["text"]
+def transcribe(audio_path: str) -> str:
+    model_size = "base"  # Options: tiny, base, small, medium, large
+    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+
+    segments, _ = model.transcribe(audio_path)
+    transcript = ""
+    for segment in segments:
+        transcript += segment.text.strip() + " "
+    return transcript.strip()
